@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enchanted Memories — Noemi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffb7b2;
+            --accent-pink: #ff6f91;
+            --magic-gold: #ffcc00;
+        }
+
+        body {
+            margin: 0;
+            background: #0a0a0e;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow-x: hidden; /* Allow vertical scrolling for photos */
+        }
+
+        /* Magical Background Canvas */
+        #stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        /* Content Container */
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        /* The Main Greeting Card */
+        .magic-card {
+            background: rgba(15, 15, 25, 0.7);
+            backdrop-filter: blur(25px);
+            padding: 30px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 183, 178, 0.2);
+            width: 85%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--primary-pink);
+            margin: 0;
+        }
+
+        #timer {
+            font-size: 1rem;
+            color: var(--accent-pink);
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        /* --- THE CANDLE --- */
+        .candle-box {
+            height: 100px;
+            position: relative;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        .candle {
+            width: 18px;
+            height: 55px;
+            background: linear-gradient(to bottom, #fff, var(--primary-pink));
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .flame {
+            width: 16px;
+            height: 28px;
+            background: var(--magic-gold);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--magic-gold), 0 0 40px #ff6600;
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+        }
+
+        #message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 80px;
+        }
+
+        /* --- THE PHOTO GALLERY --- */
+        .gallery {
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding-bottom: 100px;
+        }
+
+        .memory-frame {
+            background: white;
+            padding: 10px 10px 40px 10px; /* Polaroid Style */
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(255, 111, 145, 0.2);
+            transform: rotate(calc(-2deg + 4deg * Math.random()));
+            transition: 0.5s ease;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .memory-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #ddd;
+        }
+
+        .memory-frame:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 0 40px var(--accent-pink);
+        }
+
+        /* Entry Gate */
+        #gate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #050508;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .gate-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+</head>
+<body onclick="createHeart(event)">
+
+<div id="gate" onclick="unlock()">
+    <div class="gate-text">For my beautiful Noemi 💖</div>
+</div>
+
+<canvas id="stars"></canvas>
+
+<audio id="audio" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="content">
+    <div class="magic-card">
+        <h1>Happy Birthday Jan</h1>
+        <div id="timer">00D 00H 00M 00S</div>
+        
+        <div class="candle-box" onclick="makeWish()">
+            <div class="flame" id="flame"></div>
+            <div class="candle"></div>
+        </div>
+
+        <div id="message">Make a wish and blow the candle...</div>
+    </div>
+
+    <div class="gallery">
+        <div class="memory-frame"><img src="1.jpg"></div>
+        <div class="memory-frame"><img src="2.jpg"></div>
+        <div class="memory-frame"><img src="3.jpg"></div>
+        <div class="memory-frame"><img src="4.jpg"></div>
+        <div class="memory-frame"><img src="5.jpg"></div>
+        <div class="memory-frame"><img src="6.jpg"></div>
+        <div class="memory-frame"><img src="7.jpg"></div>
+        <div class="memory-frame"><img src="8.jpg"></div>
+        <div class="memory-frame"><img src="9.jpg"></div>
+    </div>
+
+    <p style="opacity: 0.5; padding-bottom: 50px;">Always yours — Abir</p>
+</div>
+
+<script>
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let starList = [];
+
+    function unlock() {
+        document.getElementById('gate').style.opacity = '0';
+        setTimeout(() => document.getElementById('gate').style.display = 'none', 1000);
+        document.getElementById('audio').play();
+        initStars();
+    }
+
+    window.onresize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    };
+    window.onresize();
+
+    function initStars() {
+        for(let i=0; i<100; i++) {
+            starList.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height,
+                s: Math.random()*2,
+                v: Math.random()*0.5
+            });
+        }
+        animate();
+    }
+
+    function animate() {
+        ctx.clearRect(0,0,canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+        starList.forEach(s => {
+            s.y -= s.v;
+            if(s.y < 0) s.y = canvas.height;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.s, 0, Math.PI*2);
+            ctx.fill();
+        });
+        requestAnimationFrame(animate);
+    }
+
+    // Candle Wish Interaction
+    function makeWish() {
+        const flame = document.getElementById('flame');
+        if(flame.style.display === 'none') return;
+        flame.style.display = 'none';
+        
+        document.getElementById('message').innerHTML = "";
+        typeMessage();
+    }
+
+    const loveText = "Wish accepted, my love. ❤️\n\n" +
+                     "Every memory with you is a treasure. " +
+                     "You are my smile, my peace, and my favorite thought. " +
+                     "Happy Birthday, Jan! 💖";
+
+    let charIdx = 0;
+    function typeMessage() {
+        if (charIdx < loveText.length) {
+            document.getElementById('message').innerHTML += loveText.charAt(charIdx) === '\n' ? '<br>' : loveText.charAt(charIdx);
+            charIdx++;
+            setTimeout(typeMessage, 50);
+        }
+    }
+
+    // Tap for Hearts
+    function createHeart(e) {
+        // Floating heart logic could be added here for extra sweetness!
+    }
+
+    // Countdown Timer
+    function updateCountdown() {
+        const target = new Date("March 2, 2026 00:00:00").getTime();
+        const diff = target - Date.now();
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById('timer').innerHTML = `${d}D ${h}H ${m}M ${s}S`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+
+</body>
+</html>
